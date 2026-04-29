@@ -1,0 +1,320 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: linear-gradient(to bottom,
+      #c2d8e8 0%,
+      #ceeaff 25%,
+      #acdbff 45%,
+      #fbfbfb 65%,
+      #fbfbfb 85%,
+      #ffffff 100%);
+  position: relative;
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  height: 250vh;
+}
+
+img {
+  position: absolute;
+  display: block;
+}
+
+/* 仰拍树冠 — 右上，大图 */
+.trees {
+  top: 6%;
+  left: 25%;
+  width: 52%;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.25);
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 8px 24px rgba(175, 51, 51, 0.5);
+  mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+
+  animation: float 1s ease-in-out infinite;
+}
+
+
+@keyframes float2 {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+
+/* 花园小图 — 叠在树冠图右下角 */
+.garden {
+  top: 22%;
+  left: 59%;
+  width: 16%;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+
+
+
+
+/* 金属椅 — 左侧，与树冠图重叠 */
+.bench {
+  top: 32%;
+  left: 4%;
+  width: 24%;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.35));
+
+  animation: spin 58s linear infinite;
+  animation: float2 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+
+
+}
+
+/* 咖啡机 — 右侧中部 */
+.espresso {
+  top: 50%;
+  right: 40%;
+  width: 17%;
+  filter: drop-shadow(0 6px 18px rgb(196, 196, 196));
+  transform: rotate(18deg);
+}
+
+/* 收音机 — 左下 */
+.boombox {
+  top: 70%;
+  left: 14%;
+  width: 9%;
+  /* filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5)); */
+  mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+
+
+/* 草地蓝天 — 中部背景层，略透明 */
+.field {
+  top: 58%;
+  left: 28%;
+  width: 42%;
+  opacity: 0.18;
+  filter: blur(1px);
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* 红毯 — 底部居中 */
+.red-carpet {
+  bottom: -2%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 46%;
+  filter: drop-shadow(0 -4px 20px rgba(255, 255, 255, 0.5));
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s ease;
+}
+
+.red-carpet:hover {
+  transform: translateX(-50%) scale(1.08);
+}
+
+/* 咖啡制作动画 */
+.coffee-animation {
+  display: none;
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+.cup {
+  width: 100px;
+  height: 120px;
+  background: linear-gradient(to bottom, #f5f5f5 0%, #e0e0e0 100%);
+  border: 3px solid #ccc;
+  border-radius: 0 0 20px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cup::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 20px;
+  background: #f5f5f5;
+  border: 3px solid #ccc;
+  border-bottom: none;
+  border-radius: 15px 15px 0 0;
+}
+
+.coffee-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 0%;
+  background: linear-gradient(to top, #8B4513 0%, #A0522D 50%, #654321 100%);
+  animation: fillCoffee 30s ease-in-out forwards;
+}
+
+@keyframes fillCoffee {
+  0% {
+    height: 0%;
+  }
+
+  100% {
+    height: 100%;
+  }
+}
+
+/* 聊天框模态框 */
+.chat-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+
+.chat-container {
+  background: white;
+  border-radius: 10px;
+  width: 400px;
+  max-height: 500px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+
+  filter: blur(4px);
+
+
+}
+
+
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  background: #f8f9fa;
+  border-radius: 10px 10px 0 0;
+}
+
+.chat-header h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #333;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #666;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+  max-height: 300px;
+}
+
+.message {
+  margin-bottom: 10px;
+  padding: 8px 12px;
+  border-radius: 18px;
+  max-width: 70%;
+  word-wrap: break-word;
+}
+
+.message.user {
+  background: #007bff;
+  color: white;
+  align-self: flex-end;
+  margin-left: auto;
+}
+
+.message.barista {
+  background: #e9ecef;
+  color: #333;
+  align-self: flex-start;
+}
+
+.chat-input {
+  display: flex;
+  padding: 15px;
+  border-top: 1px solid #eee;
+  gap: 10px;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  outline: none;
+}
+
+.chat-input button {
+  padding: 8px 16px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.chat-input button:hover {
+  background: #0056b3;
+}

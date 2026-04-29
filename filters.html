@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Effects · CSS Playground</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #f2f2f2;
+      font-family: -apple-system, 'Helvetica Neue', sans-serif;
+      padding: 48px 32px 80px;
+      color: #111;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .intro {
+      font-size: 14px;
+      color: #777;
+      margin-bottom: 52px;
+      line-height: 1.6;
+    }
+    .intro span {
+      background: #111;
+      color: #f0e68c;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 12px;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    h2 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #aaa;
+      margin: 56px 0 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .img-wrap {
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #e8e8e8;
+    }
+
+    /* Some cards need a colored background for blend demos */
+    .img-wrap.blue   { background: #3a7bd5; }
+    .img-wrap.dark   { background: #111; }
+    .img-wrap.orange { background: #e05a00; }
+
+    .img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      /* transition so changes feel smooth */
+      transition: all 0.15s ease;
+    }
+
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #222;
+    }
+
+    /* ── Editable code block ── */
+    .code-editor {
+      width: 100%;
+      min-height: 52px;
+      padding: 10px 12px;
+      background: #1e1e1e;
+      color: #9cdcfe;
+      font-family: 'SF Mono', 'Fira Code', 'Menlo', monospace;
+      font-size: 11.5px;
+      line-height: 1.7;
+      border: none;
+      border-radius: 8px;
+      resize: vertical;
+      outline: none;
+      caret-color: #fff;
+      spellcheck: false;
+    }
+    .code-editor:focus {
+      box-shadow: 0 0 0 2px #3a7bd5;
+    }
+
+    .hint {
+      font-size: 10.5px;
+      color: #bbb;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Image Effects · CSS Playground</h1>
+  <p class="intro">
+    Edit the code under each image — the image updates instantly.<br>
+    When you find something you like, copy the code into <span>style.css</span>.
+  </p>
+
+  <!-- ─── filter ──────────────────────────────────── -->
+  <h2>filter</h2>
+  <div class="grid">
+
+    <div class="card">
+      <div class="img-wrap"><img src="images/garden.jpg" alt=""></div>
+      <div class="card-body">
+        <div class="card-title">Blur</div>
+        <textarea class="code-editor" rows="2">filter: blur(4px);</textarea>
+        <span class="hint">Try: blur(0px) → blur(20px)</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="images/garden.jpg" alt=""></div>
+      <div class="card-body">
+        <div class="card-title">Brightness</div>
+        <textarea class="code-editor" rows="2">filter: brightness(1.6);</textarea>
+        <span class="hint">1 = normal · &lt;1 darker · &gt;1 brighter</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="images/garden.jpg" alt=""></div>
+      <div class="card-body">
+        <div class="card-title">Contrast</div>
+        <textarea class="code-editor" rows="2">filter: contrast(2);</textarea>
+        <span class="hint">1 = normal · try 0.5 or 3</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="images/garden.jpg" alt=""></div>
+      <div class="card-body">
+        <div class="card-title">Saturate</div>
+        <textarea class="code-editor" rows="2">filter: saturate(3);</textarea>
+        <span class="hint">0 = gray · 1 = normal · 3+ = vivid</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="images/garden.jpg" alt=""></div>
+      <div class="card-body">
+        <div class="card-title">Hue Rotate</div>
+        <textarea class="code-editor" rows="2">filter: hue-rotate(120deg);</textarea>
+        <span class="hint">Shifts all colors around the wheel (0–360deg)</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="images/garden.jpg" alt=""></div>
+      <div class="card-body">
+        <div class="card-title">Grayscale</div>
+        <textarea class="code-editor" rows="2">filter: grayscale(100%);</textarea>
+        <span class="hint">0% = color · 100% = black &amp; white</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="images/garden.jpg" alt=""></div>
+      <div class="card-body">
+        <div class="card-title">Sepia</div>
+        <textarea class="code-editor" rows="2">filter: sepia(100%);</textarea>
+        <span class="hint">0% = normal · 100% = warm vintage brown</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="images/garden.jpg" alt=""></div>
+      <div class="card-body">
+        <div class="card-title">Invert</div>
+        <textarea class="code-editor" rows="2">filter: invert(100%);</textarea>
+        <span class="hint">0% = normal · 100% = negative</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap" style="background:#ddd;"><img src="images/bench.png" alt="" style="object-fit:contain; padding:12px;"></div>
+      <div class="card-body">
+        <div class="card-title">Drop Shadow</div>
+        <textarea class="code-editor" rows="2">filter: drop-shadow(6px 6px 16px rgba(0,0,0,0.6));</textarea>
+        <span class="hint">x · y · blur · color — follows the shape, not the box</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="images/garden.jpg" alt=""></div>
+      <div class="card-body">
+        <div class="card-title">Combine filters</div>
+        <textarea class="code-editor" rows="3">filter: contrast(1.3)
+        saturate(1.5)
+        brightness(1.1);</textarea>
+        <span class="hint">Chain as many as you want, space-separated</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ─── opacity ─────────────────────────────────── -->
+  <h2>opacity</h2>
+  <div class="grid">
+
+    <div class="card">
+      <div class="img-wrap"><img src="images/garden.jpg" alt=""></div>
+      <div class="card-body">
+        <div class="card-title">Opacity</div>
+        <textarea class="code-editor" rows="2">opacity: 0.3;</textarea>
+        <span class="hint">0 = invisible · 1 = fully visible</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ─── mix-blend-mode ───────────────────────────── -->
+  <h2>mix-blend-mode — blends with background color</h2>
+  <div class="grid">
+
+    <div class="card">
+      <div class="img-wrap blue"><img src="images/garden.jpg" alt=""></div>
+      <div class="card-body">
+        <div class="card-title">Multiply</div>
+        <textarea class="code-editor" rows="2">mix-blend-mode: multiply;</textarea>
+        <span class="hint">Darkens — white becomes transparent</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap dark"><img src="images/garden.jpg" alt=""></div>
+      <div class="card-body">
+        <div class="card-title">Screen</div>
+        <textarea class="code-editor" rows="2">mix-blend-mode: screen;</textarea>
+        <span class="hint">Brightens — black becomes transparent</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap orange"><img src="images/garden.jpg" alt=""></div>
+      <div class="card-body">
+        <div class="card-title">Overlay</div>
+        <textarea class="code-editor" rows="2">mix-blend-mode: overlay;</textarea>
+        <span class="hint">Combines multiply &amp; screen</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap blue"><img src="images/garden.jpg" alt=""></div>
+      <div class="card-body">
+        <div class="card-title">Luminosity</div>
+        <textarea class="code-editor" rows="2">mix-blend-mode: luminosity;</textarea>
+        <span class="hint">Keeps brightness, takes hue from background</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ─── clip-path ────────────────────────────────── -->
+  <h2>clip-path — crop into shapes</h2>
+  <div class="grid">
+
+    <div class="card">
+      <div class="img-wrap"><img src="images/garden.jpg" alt=""></div>
+      <div class="card-body">
+        <div class="card-title">Circle</div>
+        <textarea class="code-editor" rows="2">clip-path: circle(45%);</textarea>
+        <span class="hint">Change % to resize the circle</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="images/garden.jpg" alt=""></div>
+      <div class="card-body">
+        <div class="card-title">Triangle</div>
+        <textarea class="code-editor" rows="2">clip-path: polygon(50% 0%, 100% 100%, 0% 100%);</textarea>
+        <span class="hint">Each pair is an x y corner point</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="images/garden.jpg" alt=""></div>
+      <div class="card-body">
+        <div class="card-title">Hexagon</div>
+        <textarea class="code-editor" rows="3">clip-path: polygon(
+  25% 0%, 75% 0%, 100% 50%,
+  75% 100%, 25% 100%, 0% 50%);</textarea>
+        <span class="hint">6 corner points = hexagon</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ─── transform ────────────────────────────────── -->
+  <h2>transform — move, rotate, scale</h2>
+  <div class="grid">
+
+    <div class="card">
+      <div class="img-wrap"><img src="images/garden.jpg" alt=""></div>
+      <div class="card-body">
+        <div class="card-title">Scale</div>
+        <textarea class="code-editor" rows="2">transform: scale(1.2);</textarea>
+        <span class="hint">1 = normal · &gt;1 bigger · &lt;1 smaller</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="images/garden.jpg" alt=""></div>
+      <div class="card-body">
+        <div class="card-title">Rotate</div>
+        <textarea class="code-editor" rows="2">transform: rotate(8deg);</textarea>
+        <span class="hint">Positive = clockwise · negative = counter-clockwise</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="images/garden.jpg" alt=""></div>
+      <div class="card-body">
+        <div class="card-title">Skew</div>
+        <textarea class="code-editor" rows="2">transform: skewX(-8deg);</textarea>
+        <span class="hint">skewX or skewY · try combining with scale</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="images/garden.jpg" alt=""></div>
+      <div class="card-body">
+        <div class="card-title">Combine transforms</div>
+        <textarea class="code-editor" rows="2">transform: scale(1.1) rotate(5deg);</textarea>
+        <span class="hint">Chain them space-separated, order matters</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ─── object-fit ───────────────────────────────── -->
+  <h2>object-fit — how the image fills its box</h2>
+  <div class="grid">
+
+    <div class="card">
+      <div class="img-wrap" style="background:#ddd;"><img src="images/bench.png" alt=""></div>
+      <div class="card-body">
+        <div class="card-title">contain</div>
+        <textarea class="code-editor" rows="2">object-fit: contain;</textarea>
+        <span class="hint">Shows the whole image, may leave empty space</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="images/bench.png" alt=""></div>
+      <div class="card-body">
+        <div class="card-title">cover</div>
+        <textarea class="code-editor" rows="2">object-fit: cover;</textarea>
+        <span class="hint">Fills the box, crops the edges</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="images/bench.png" alt=""></div>
+      <div class="card-body">
+        <div class="card-title">fill</div>
+        <textarea class="code-editor" rows="2">object-fit: fill;</textarea>
+        <span class="hint">Stretches to fill — may distort</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ─── border-radius / border / box-shadow ─────── -->
+  <h2>border-radius · border · box-shadow</h2>
+  <div class="grid">
+
+    <div class="card">
+      <div class="img-wrap"><img src="images/garden.jpg" alt=""></div>
+      <div class="card-body">
+        <div class="card-title">Border Radius</div>
+        <textarea class="code-editor" rows="2">border-radius: 24px;</textarea>
+        <span class="hint">Try 50% for a circle, or 8px for subtle rounding</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap" style="background:#ddd;"><img src="images/garden.jpg" alt=""></div>
+      <div class="card-body">
+        <div class="card-title">Box Shadow</div>
+        <textarea class="code-editor" rows="2">box-shadow: 0 12px 40px rgba(0,0,0,0.4);</textarea>
+        <span class="hint">x · y · blur · color — always rectangular</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap" style="background:#ddd;"><img src="images/garden.jpg" alt=""></div>
+      <div class="card-body">
+        <div class="card-title">Border</div>
+        <textarea class="code-editor" rows="2">border: 4px solid #e05a00;</textarea>
+        <span class="hint">width · style (solid/dashed/dotted) · color</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap" style="background:#ddd;"><img src="images/garden.jpg" alt=""></div>
+      <div class="card-body">
+        <div class="card-title">Combine</div>
+        <textarea class="code-editor" rows="3">border-radius: 50%;
+border: 3px solid white;
+box-shadow: 0 8px 24px rgba(0,0,0,0.5);</textarea>
+        <span class="hint">Round + border + shadow together</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ─── object-position ──────────────────────────── -->
+  <h2>object-position — pan within the crop</h2>
+  <div class="grid">
+
+    <div class="card">
+      <div class="img-wrap"><img src="images/garden.jpg" alt="" style="object-fit:cover;"></div>
+      <div class="card-body">
+        <div class="card-title">Position Top</div>
+        <textarea class="code-editor" rows="2">object-fit: cover;
+object-position: top;</textarea>
+        <span class="hint">top · bottom · left · right · center</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="images/garden.jpg" alt="" style="object-fit:cover;"></div>
+      <div class="card-body">
+        <div class="card-title">Position with %</div>
+        <textarea class="code-editor" rows="2">object-fit: cover;
+object-position: 80% 20%;</textarea>
+        <span class="hint">x% y% — fine control over which part shows</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ─── mask-image ───────────────────────────────── -->
+  <h2>mask-image — fade or cut with a gradient</h2>
+  <div class="grid">
+
+    <div class="card">
+      <div class="img-wrap"><img src="images/garden.jpg" alt=""></div>
+      <div class="card-body">
+        <div class="card-title">Fade to bottom</div>
+        <textarea class="code-editor" rows="3">mask-image: linear-gradient(
+  to bottom, black 50%, transparent 100%);</textarea>
+        <span class="hint">black = visible · transparent = invisible</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="images/garden.jpg" alt=""></div>
+      <div class="card-body">
+        <div class="card-title">Fade from center</div>
+        <textarea class="code-editor" rows="3">mask-image: radial-gradient(
+  ellipse at center, black 40%, transparent 80%);</textarea>
+        <span class="hint">Vignette effect — edges fade out</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="images/garden.jpg" alt=""></div>
+      <div class="card-body">
+        <div class="card-title">Diagonal wipe</div>
+        <textarea class="code-editor" rows="3">mask-image: linear-gradient(
+  135deg, black 40%, transparent 70%);</textarea>
+        <span class="hint">Change the angle (0deg–360deg)</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ─── image-rendering ──────────────────────────── -->
+  <h2>image-rendering — scaling quality</h2>
+  <div class="grid">
+
+    <div class="card">
+      <div class="img-wrap"><img src="images/garden.jpg" alt="" style="transform:scale(0.3);"></div>
+      <div class="card-body">
+        <div class="card-title">Auto (default)</div>
+        <textarea class="code-editor" rows="2">image-rendering: auto;</textarea>
+        <span class="hint">Browser smooths the image when scaling</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="images/garden.jpg" alt="" style="transform:scale(0.3);"></div>
+      <div class="card-body">
+        <div class="card-title">Pixelated</div>
+        <textarea class="code-editor" rows="2">image-rendering: pixelated;</textarea>
+        <span class="hint">Hard pixel edges — pixel-art look</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="images/garden.jpg" alt="" style="transform:scale(0.3);"></div>
+      <div class="card-body">
+        <div class="card-title">Crisp edges</div>
+        <textarea class="code-editor" rows="2">image-rendering: crisp-edges;</textarea>
+        <span class="hint">Preserves sharp edges without smoothing</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ─── 3D transform ─────────────────────────────── -->
+  <h2>3D transform — perspective &amp; rotation</h2>
+  <div class="grid">
+
+    <div class="card">
+      <div class="img-wrap" style="perspective: 400px;"><img src="images/garden.jpg" alt=""></div>
+      <div class="card-body">
+        <div class="card-title">Rotate X (tilt)</div>
+        <textarea class="code-editor" rows="2">transform: perspective(400px) rotateX(30deg);</textarea>
+        <span class="hint">Tilts top toward you — try negative values</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap" style="perspective: 400px;"><img src="images/garden.jpg" alt=""></div>
+      <div class="card-body">
+        <div class="card-title">Rotate Y (swing)</div>
+        <textarea class="code-editor" rows="2">transform: perspective(400px) rotateY(40deg);</textarea>
+        <span class="hint">Swings left/right — lower perspective = more extreme</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap" style="perspective: 400px;"><img src="images/garden.jpg" alt=""></div>
+      <div class="card-body">
+        <div class="card-title">Combine 3D</div>
+        <textarea class="code-editor" rows="3">transform: perspective(500px)
+  rotateX(15deg) rotateY(-20deg)
+  scale(0.9);</textarea>
+        <span class="hint">Mix rotateX + rotateY for a floating card look</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ─── transition ───────────────────────────────── -->
+  <h2>transition — animated change on hover</h2>
+  <p style="font-size:13px; color:#888; margin: -8px 0 16px;">Hover over each image to see the transition.</p>
+  <div class="grid">
+
+    <div class="card">
+      <div class="img-wrap"><img src="images/garden.jpg" alt="" class="hover-demo"></div>
+      <div class="card-body">
+        <div class="card-title">Smooth blur on hover</div>
+        <textarea class="code-editor" rows="3">transition: filter 0.4s ease;
+/* hover state: */
+filter: blur(6px);</textarea>
+        <span class="hint">duration · easing (ease / linear / ease-in-out)</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="images/garden.jpg" alt="" class="hover-demo-2"></div>
+      <div class="card-body">
+        <div class="card-title">Scale up on hover</div>
+        <textarea class="code-editor" rows="3">transition: transform 0.3s ease;
+/* hover state: */
+transform: scale(1.08);</textarea>
+        <span class="hint">Combine with overflow: hidden on the parent</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="images/garden.jpg" alt="" class="hover-demo-3"></div>
+      <div class="card-body">
+        <div class="card-title">Grayscale → color on hover</div>
+        <textarea class="code-editor" rows="3">transition: filter 0.5s ease;
+/* hover state: */
+filter: grayscale(0%);</textarea>
+        <span class="hint">Start gray, reveal color on hover</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ─── animation ───────────────────────────────── -->
+  <h2>animation — loops automatically</h2>
+  <div class="grid">
+
+    <div class="card">
+      <div class="img-wrap"><img src="images/garden.jpg" alt="" class="anim-float"></div>
+      <div class="card-body">
+        <div class="card-title">Float</div>
+        <textarea class="code-editor" rows="4">animation: float 3s ease-in-out infinite;
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}</textarea>
+        <span class="hint">name · duration · easing · iteration-count</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="images/garden.jpg" alt="" class="anim-pulse"></div>
+      <div class="card-body">
+        <div class="card-title">Pulse brightness</div>
+        <textarea class="code-editor" rows="4">animation: pulse 2s ease-in-out infinite;
+
+@keyframes pulse {
+  0%, 100% { filter: brightness(1); }
+  50%       { filter: brightness(1.5); }
+}</textarea>
+        <span class="hint">Any CSS property can be animated this way</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="images/garden.jpg" alt="" class="anim-spin"></div>
+      <div class="card-body">
+        <div class="card-title">Slow rotate</div>
+        <textarea class="code-editor" rows="4">animation: spin 8s linear infinite;
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}</textarea>
+        <span class="hint">linear = constant speed, no easing</span>
+      </div>
+    </div>
+
+  </div>
+
+  <style>
+    /* transition demos */
+    .hover-demo   { transition: filter 0.4s ease; }
+    .hover-demo:hover { filter: blur(6px); }
+
+    .hover-demo-2 { transition: transform 0.3s ease; }
+    .hover-demo-2:hover { transform: scale(1.08); }
+
+    .hover-demo-3 { filter: grayscale(100%); transition: filter 0.5s ease; }
+    .hover-demo-3:hover { filter: grayscale(0%); }
+
+    /* animations */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-12px); }
+    }
+    @keyframes pulse {
+      0%, 100% { filter: brightness(1); }
+      50%       { filter: brightness(1.5); }
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .anim-float { animation: float  3s ease-in-out infinite; }
+    .anim-pulse { animation: pulse  2s ease-in-out infinite; }
+    .anim-spin  { animation: spin   8s linear      infinite; }
+  </style>
+
+  <script>
+    const RESET_PROPS = [
+      'filter', 'opacity', 'transform', 'clipPath', 'mixBlendMode', 'objectFit'
+    ];
+
+    // Parse textarea CSS text and apply it to the image element
+    function applyCSS(img, cssText) {
+      // Reset first
+      RESET_PROPS.forEach(p => img.style[p] = '');
+
+      // Split into individual declarations
+      cssText.split(';').forEach(rule => {
+        const colonIdx = rule.indexOf(':');
+        if (colonIdx === -1) return;
+        const prop = rule.slice(0, colonIdx).trim();
+        const val  = rule.slice(colonIdx + 1).trim();
+        if (!prop || !val) return;
+        // Convert kebab-case to camelCase
+        const camel = prop.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+        try { img.style[camel] = val; } catch (e) {}
+      });
+    }
+
+    // Attach each textarea to the image in its card
+    document.querySelectorAll('.card').forEach(card => {
+      const img      = card.querySelector('img');
+      const textarea = card.querySelector('textarea');
+      if (!img || !textarea) return;
+
+      // Apply initial code
+      applyCSS(img, textarea.value);
+
+      // Live update on every keystroke
+      textarea.addEventListener('input', () => applyCSS(img, textarea.value));
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web as a Room</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="scene">
+    <img class="field" src="images/field.webp" alt="">
+    <img class="trees" src="images/trees.jpg" alt="">
+    <img class="garden" src="images/garden.jpg" alt="">
+    <img class="bench" src="images/bench.png" alt="">
+    <img class="espresso" id="espresso" src="images/espresso.png" alt="">
+    <div class="coffee-animation" id="coffeeAnimation">
+      <div class="cup">
+        <div class="coffee-fill"></div>
+        <div class="steam steam1"></div>
+        <div class="steam steam2"></div>
+        <div class="steam steam3"></div>
+      </div>
+    </div>
+    <img class="boombox" id="boombox" src="images/boombox.png" alt="">
+    <audio id="backgroundMusic" loop preload="auto">
+      <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" type="audio/wav">
+      <source src="https://www.learningcontainer.com/wp-content/uploads/2020/02/Kalimba.mp3" type="audio/mpeg">
+      <!-- 如果以上都不工作，请替换为自己的音频文件，如 src="music/your-song.mp3" -->
+    </audio>
+    <img class="red-carpet" src="images/red-carpet.png" alt="">
+  </div>
+
+  <!-- 聊天框 -->
+  <div class="chat-modal" id="chatModal">
+    <div class="chat-container">
+      <div class="chat-header">
+        <h3>咖啡师对话</h3>
+        <button class="close-btn" id="closeChat">&times;</button>
+      </div>
+      <div class="chat-messages" id="chatMessages"></div>
+      <div class="chat-input">
+        <input type="text" id="userInput" placeholder="输入你的消息...">
+        <button id="sendBtn">发送</button>
+      </div>
+    </div>
+  </div>
+  <script type="module">
+    import { playhtml } from "https://unpkg.com/playhtml@latest";
+
+    playhtml.init({
+      cursors: { enabled: true }
+    });
+  </script>
+  
+  <script src="script.js"></script>
+</body>
+
+</html>
